@@ -1,0 +1,39 @@
+TOMBOLAPRO 0.2.0 - ISTRUZIONI ESSENZIALI
+=========================================
+
+AVVIO
+  Doppio clic su "TombolaPro" (Desktop o menu Start). Si apre la Control Room.
+  Non servono Internet, .NET, Visual Studio o altri programmi di sviluppo.
+  Serve Microsoft Edge (già presente in Windows 10/11) o Google Chrome per le finestre del programma.
+
+PRIMA SERATA IN 5 PASSI
+  1. Cartelle   > "Genera cartelle": scegli quante serie (1 serie = 6 cartelle). Poi "Apri per la stampa / PDF".
+  2. Premi      > controlla nomi e importi (modificabili anche tra una partita e l'altra).
+  3. Partita    > "NUOVA PARTITA", poi "AVVIA PARTITA".
+  4. Collega il secondo monitor/proiettore e premi "Apri Public Display" (in alto): si apre a schermo intero sul monitor secondario.
+  5. Premi "ESTRAI NUMERO" (o la barra spaziatrice), oppure attiva "Estrazione automatica".
+
+DURANTE LA PARTITA
+  - Quando un premio viene vinto, il Public Display mostra la vincita e i codici delle cartelle (anche se simultanee).
+    L'estrazione automatica si ferma da sola per permettere di verificare la cartella (Cartelle > Verifica).
+  - "Annulla ultimo" toglie l'ultima estrazione: resta scritta nel Registro con il motivo.
+  - Se i numeri escono da un'urna fisica: scrivi il numero in "Registra a mano" o clicca sul tabellone.
+  - "Pausa" mostra la schermata di pausa. "Messaggio" (Impostazioni) mostra un testo sul Public Display.
+
+SE SI SPEGNE TUTTO
+  Riapri TombolaPro: la partita riparte dall'ultimo numero estratto e appare un avviso di ripristino.
+  Se chiudi per errore la finestra durante una partita in corso, il programma resta attivo: basta riaprirlo.
+
+DATI
+  Tutto è salvato in  %LOCALAPPDATA%\TombolaPro  (database, copie di sicurezza, registro errori).
+  Gli aggiornamenti del programma non toccano questa cartella. Esempi nella cartella "esempio".
+
+SOLUZIONE DI PROBLEMI
+  - Il Public Display si apre sul monitor sbagliato: Impostazioni > Monitor del Public Display.
+  - Il display non si apre: apri nel browser l'indirizzo http://127.0.0.1:48750/display
+  - Verifica del programma:  TombolaPro.exe --selftest --out risultati.txt
+  - File di log: %LOCALAPPDATA%\TombolaPro\logs
+
+LIMITI DI QUESTA VERSIONE (0.2.0)
+  Non ancora disponibili: regia video, NDI, Preview/Program, mixer audio e voce, automazioni,
+  controllo remoto da tablet, importazione di cartelle esterne, più eventi. Fanno parte delle fasi successive.

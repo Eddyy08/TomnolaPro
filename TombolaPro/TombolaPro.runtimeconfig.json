@@ -1,0 +1,15 @@
+{
+  "runtimeOptions": {
+    "includedFrameworks": [
+      {
+        "name": "Microsoft.NETCore.App",
+        "version": "10.0.12"
+      }
+    ],
+    "configProperties": {
+      "System.Globalization.Invariant": true,
+      "System.Globalization.PredefinedCulturesOnly": true,
+      "System.Runtime.TieredPGO": false
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "tombolaProTheme": 1,
+  "name": "classico-verde",
+  "values": {
+    "accent": "#ffd54a",
+    "accent2": "#e53935",
+    "bg1": "#06251a",
+    "bg2": "#0f5a3a",
+    "text": "#f5fff8",
+    "boardShape": "square",
+    "fontFamily": "Georgia, 'Times New Roman', serif",
+    "animSpeed": 1,
+    "showLast": 8,
+    "showPrizes": true,
+    "logo": "",
+    "bgImage": ""
+  }
+}

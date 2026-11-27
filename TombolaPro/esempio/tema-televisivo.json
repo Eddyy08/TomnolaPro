@@ -1,0 +1,18 @@
+{
+  "tombolaProTheme": 1,
+  "name": "televisivo",
+  "values": {
+    "accent": "#35c8ff",
+    "accent2": "#ffcf33",
+    "bg1": "#04101f",
+    "bg2": "#0a3b73",
+    "text": "#ffffff",
+    "boardShape": "square",
+    "fontFamily": "'Trebuchet MS', 'Segoe UI', sans-serif",
+    "animSpeed": 1,
+    "showLast": 8,
+    "showPrizes": true,
+    "logo": "",
+    "bgImage": ""
+  }
+}

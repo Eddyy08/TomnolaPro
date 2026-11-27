@@ -1,0 +1,18 @@
+{
+  "tombolaProTheme": 1,
+  "name": "elegante",
+  "values": {
+    "accent": "#f5b942",
+    "accent2": "#ff6b6b",
+    "bg1": "#0b1020",
+    "bg2": "#1a2250",
+    "text": "#f4f6ff",
+    "boardShape": "round",
+    "fontFamily": "'Segoe UI', 'Helvetica Neue', Arial, sans-serif",
+    "animSpeed": 1,
+    "showLast": 8,
+    "showPrizes": true,
+    "logo": "",
+    "bgImage": ""
+  }
+}

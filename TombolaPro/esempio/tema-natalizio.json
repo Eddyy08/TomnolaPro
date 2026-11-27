@@ -1,0 +1,18 @@
+{
+  "tombolaProTheme": 1,
+  "name": "natalizio",
+  "values": {
+    "accent": "#ffd700",
+    "accent2": "#e63946",
+    "bg1": "#07240f",
+    "bg2": "#7d1218",
+    "text": "#fff9ec",
+    "boardShape": "round",
+    "fontFamily": "Georgia, 'Times New Roman', serif",
+    "animSpeed": 1,
+    "showLast": 8,
+    "showPrizes": true,
+    "logo": "",
+    "bgImage": ""
+  }
+}

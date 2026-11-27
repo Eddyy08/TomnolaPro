@@ -1,0 +1,4 @@
+Componenti di terze parti distribuiti con TombolaPro
+- Microsoft .NET Runtime 10.0 (MIT License) - https://github.com/dotnet/runtime - incluso per non richiedere installazioni.
+- SQLite 3 (dominio pubblico) - https://sqlite.org - file sqlite3.dll.
+TombolaPro non include né installa browser: usa Microsoft Edge o Google Chrome già presenti sul computer.

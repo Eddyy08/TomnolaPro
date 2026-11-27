@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TombolaPro – Public Display</title>
+<link rel="icon" href="/favicon.svg">
+<style>
+:root{--accent:#f5b942;--accent2:#ff6b6b;--bg1:#0b1020;--bg2:#1a2250;--text:#f4f6ff;--font:'Segoe UI','Helvetica Neue',Arial,sans-serif;--speed:1}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000;color:var(--text);font-family:var(--font);cursor:none}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;overflow:hidden;
+  background:radial-gradient(1400px 900px at 25% 20%,var(--bg2),var(--bg1) 70%)}
+#bgimg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.35}
+#bgimg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,.65))}
+header{position:absolute;left:60px;right:60px;top:36px;height:120px;display:flex;align-items:center;gap:28px}
+#logo{height:104px;max-width:260px;object-fit:contain;display:none}
+#titles{flex:1;min-width:0}
+#title{font-size:60px;font-weight:800;letter-spacing:.5px;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#subtitle{font-size:28px;opacity:.75;margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{padding:12px 28px;border-radius:999px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.18);font-size:30px;font-weight:700;white-space:nowrap}
+#activePrize{border-color:var(--accent);color:var(--accent);background:rgba(255,255,255,.06)}
+#left{position:absolute;left:60px;top:180px;width:640px;bottom:50px;display:flex;flex-direction:column;align-items:center}
+#bigwrap{position:relative;width:400px;height:400px;margin-top:4px;flex:none}
+#big{position:absolute;inset:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:250px;font-weight:900;color:#10162e;
+  background:radial-gradient(circle at 35% 30%,#fff,var(--accent) 55%,color-mix(in srgb,var(--accent) 70%,#000));
+  box-shadow:0 0 0 14px rgba(255,255,255,.08),0 0 120px color-mix(in srgb,var(--accent) 60%,transparent),inset 0 -20px 50px rgba(0,0,0,.2);font-variant-numeric:tabular-nums}
+#big.empty{background:rgba(255,255,255,.06);color:rgba(255,255,255,.3);box-shadow:0 0 0 14px rgba(255,255,255,.05);font-size:120px}
+#big.pop{animation:pop calc(.7s*var(--speed)) cubic-bezier(.2,1.3,.4,1)}
+@keyframes pop{0%{transform:scale(.3) rotate(-15deg);opacity:0}60%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+#count{margin-top:20px;font-size:28px;opacity:.8;flex:none}
+#lastrow{margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;min-height:64px;flex:none}
+.lastn{width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.25)}
+#prizes{margin-top:16px;width:100%;display:flex;flex-direction:column;gap:6px;flex:none}
+.pr{display:flex;align-items:center;gap:14px;padding:var(--pp,6px) 18px;border-radius:12px;background:rgba(255,255,255,.06);font-size:var(--pf,25px)}
+.pr b{flex:1;font-weight:700}
+.pr span.amt{opacity:.85}
+.pr.active{background:color-mix(in srgb,var(--accent) 22%,transparent);outline:2px solid var(--accent)}
+.pr.done{opacity:.55}
+.pr.done b::after{content:" ✓";color:var(--accent)}
+#board{position:absolute;right:60px;top:180px;display:grid;grid-template-columns:repeat(10,1fr);gap:9px;width:1090px;height:830px}
+.cell{display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:700;border-radius:14px;background:rgba(255,255,255,.05);color:rgba(255,255,255,.28);border:2px solid rgba(255,255,255,.07);font-variant-numeric:tabular-nums;transition:all calc(.4s*var(--speed))}
+.round .cell{border-radius:50%}
+.cell.on{background:linear-gradient(160deg,var(--accent),color-mix(in srgb,var(--accent) 65%,#000));color:#10162e;border-color:transparent;box-shadow:0 0 18px color-mix(in srgb,var(--accent) 45%,transparent)}
+.cell.last{background:linear-gradient(160deg,#fff,var(--accent));transform:scale(1.14);z-index:2;box-shadow:0 0 0 5px var(--accent2),0 0 40px var(--accent2);animation:blink calc(1.1s*var(--speed)) ease-in-out infinite}
+@keyframes blink{50%{box-shadow:0 0 0 5px var(--accent2),0 0 8px var(--accent2)}}
+#footer{position:absolute;left:0;right:0;bottom:0;height:44px;display:flex;align-items:center;justify-content:center;font-size:22px;opacity:.55;letter-spacing:2px}
+#msg{position:absolute;left:60px;right:60px;bottom:50px;padding:22px 40px;border-radius:24px;background:linear-gradient(90deg,var(--accent2),color-mix(in srgb,var(--accent2) 60%,#000));font-size:50px;font-weight:800;text-align:center;display:none;box-shadow:0 10px 50px rgba(0,0,0,.5);z-index:5}
+.ov{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:10;background:rgba(5,8,20,.82);backdrop-filter:blur(6px)}
+.ov.show{display:flex;animation:fade calc(.5s*var(--speed))}
+@keyframes fade{from{opacity:0}}
+#win .k{font-size:44px;letter-spacing:10px;opacity:.85}
+#win .p{font-size:230px;font-weight:900;line-height:1.05;background:linear-gradient(180deg,#fff,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent;animation:pop calc(.9s*var(--speed)) cubic-bezier(.2,1.3,.4,1);text-transform:uppercase}
+#win .c{font-size:70px;font-weight:700;margin-top:10px;color:var(--accent)}
+#win .s{font-size:40px;margin-top:18px;opacity:.85}
+.conf{position:absolute;top:-40px;width:18px;height:30px;border-radius:3px;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(1200px) rotate(720deg)}}
+#intro .t{font-size:130px;font-weight:900;max-width:1600px;line-height:1.05}
+#intro .s{font-size:50px;opacity:.8;margin-top:24px}
+#intro img{max-height:260px;max-width:700px;margin-bottom:36px;display:none}
+#pause .t{font-size:150px;font-weight:900;color:var(--accent)}
+#pause .s{font-size:44px;opacity:.8}
+#conn{position:absolute;right:14px;top:10px;width:14px;height:14px;border-radius:50%;background:#2ee28a;opacity:.0;z-index:20}
+#conn.bad{background:#ff5a5a;opacity:1}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bgimg"></div>
+  <header>
+    <img id="logo" alt="">
+    <div id="titles"><div id="title">Tombola</div><div id="subtitle"></div></div>
+    <div class="pill" id="gameNum">Partita 1</div>
+    <div class="pill" id="activePrize"></div>
+  </header>
+  <div id="left">
+    <div id="bigwrap"><div id="big" class="empty">–</div></div>
+    <div id="count"></div>
+    <div id="lastrow"></div>
+    <div id="prizes"></div>
+  </div>
+  <div id="board"></div>
+  <div id="footer">TOMBOLAPRO</div>
+  <div id="msg"></div>
+  <div id="win" class="ov"></div>
+  <div id="pause" class="ov"><div class="t">PAUSA</div><div class="s">La partita riprende a breve</div></div>
+  <div id="intro" class="ov"><img id="introLogo" alt=""><div class="t" id="introT"></div><div class="s" id="introS"></div></div>
+  <div id="conn"></div>
+</div>
+<script src="/display.js"></script>
+</body>
+</html>

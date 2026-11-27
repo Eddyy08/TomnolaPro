@@ -1,0 +1,13 @@
+DATI DI ESEMPIO
+===============
+tombolapro-esempio.db   Database con un evento dimostrativo: 20 serie (120 cartelle), una partita
+                        conclusa con tutti i premi assegnati e un annullamento registrato nel registro.
+tema-*.json             Temi grafici pronti. In TombolaPro: Impostazioni > Importa tema.
+
+Per provare il database di esempio:
+ 1. Chiudi TombolaPro (pulsante "Esci").
+ 2. Premi Win+R, scrivi  %LOCALAPPDATA%\TombolaPro  e premi Invio.
+ 3. Rinomina l'eventuale tombolapro.db esistente (es. tombolapro-mio.db) e copia qui il file di esempio
+    rinominandolo tombolapro.db. Elimina anche gli eventuali file tombolapro.db-wal e tombolapro.db-shm.
+ 4. Riavvia TombolaPro.
+Per tornare ai tuoi dati ripeti l'operazione con il tuo file.
